@@ -323,6 +323,9 @@ subroutine sedim_rain3(q_hr, n_hr, q_hrp, n_hrp, precep_hr, tend)
 
   real :: wfall
 
+  ! The no-sedimentation early return must also define the surface flux.
+  precep_hr = 0.
+
   n_spl = ceiling(split_factor*wfallmax_hr*delt/(minval(dzf)))
   dt_spl = delt/real(n_spl)
 
@@ -479,6 +482,9 @@ subroutine sedim_snow3(q_hs, n_hs, q_hsp, n_hsp, precep_hs, tend)
   real :: wfall, xip_spl
   real :: dt_spl
 
+  ! The no-sedimentation early return must also define the surface flux.
+  precep_hs = 0.
+
   qip_spl = q_hs
   nip_spl = n_hs
 
@@ -570,6 +576,9 @@ subroutine sedim_graupel3(q_hg, n_hg, q_hgp, n_hgp, precep_hg, tend)
   real :: xip_spl
   real :: dt_spl,wfall
 
+  ! The no-sedimentation early return must also define the surface flux.
+  precep_hg = 0.
+
   qip_spl = q_hg
   nip_spl = n_hg
 
@@ -658,6 +667,9 @@ subroutine sedim_ice3(q_ci, n_ci, q_cip, n_cip, precep_ci, tend)
   real :: sed_qip(k1), sed_nip(k1)
 
   real :: dt_spl, xip_spl, wfall
+
+  ! The no-sedimentation early return must also define the surface flux.
+  precep_ci = 0.
 
   n_spl = ceiling(split_factor*wfallmax_ci*delt/(minval(dzf)))
   dt_spl = delt/real(n_spl)
