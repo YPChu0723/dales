@@ -787,7 +787,7 @@ subroutine untranspose_svs(svp_t,thlp_t,qtp_t,k_low,k_high)
   ks = minval(k_low)
   ke = maxval(k_high)
   if (ks.le.ke) then
-    do j=1,j1
+    do j=2,j1
     do i=2,i1 - 1,2 ! careful not to go out-of-array
     do k=ks,ke
       thlp(i+0,j,k) = thlp(i+0,j,k) + thlp_t(k,i+0,j)
