@@ -411,6 +411,14 @@ contains
         end do
       end do
 
+      ! Microphysics also reads the top ghost temperature; no gradient stencil here.
+      !$acc parallel loop collapse(2) default(present) async(1)
+      do j = 2, j1
+        do i = 2, i1
+          tmp0(i,j,k1) = exnf(k1)*thl0(i,j,k1) + (rlv/cp)*ql0(i,j,k1)
+        end do
+      end do
+
     else
       !$acc parallel loop collapse(3) default(present) async(1)
       do k = 2, k1
